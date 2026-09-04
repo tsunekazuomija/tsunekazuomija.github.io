@@ -2,6 +2,7 @@
 title: "ALIFE 2026 参加ログ"
 date: 2026-09-04
 summary: "ALIFE 2026 (Waterloo, Ontario, Canada) に参加しました。(執筆中)"
+draft: true
 ---
 
 この記事は執筆中です
