@@ -1,0 +1,20 @@
+{{ $avatar := .Site.Params.avatar }}
+<aside class="sidebar">
+  {{ if $avatar }}
+  <img class="avatar" src="{{ printf "img/%s" $avatar | relURL }}" alt="{{ .Site.Params.name }}">
+  {{ else }}
+  <div class="avatar avatar-fallback">{{ substr .Site.Params.name 0 1 }}</div>
+  {{ end }}
+  <h1 class="sidebar-name">{{ .Site.Params.name }}</h1>
+  {{ with .Site.Params.affiliation }}<p class="sidebar-affiliation">{{ . }}</p>{{ end }}
+  {{ with .Site.Params.location }}<p class="sidebar-location">{{ . }}</p>{{ end }}
+  {{ with .Site.Params.social }}
+  <ul class="sidebar-social">
+    {{ range . }}
+    {{ if .link }}
+    <li><a href="{{ .link | safeURL }}">{{ .text }}</a></li>
+    {{ end }}
+    {{ end }}
+  </ul>
+  {{ end }}
+</aside>

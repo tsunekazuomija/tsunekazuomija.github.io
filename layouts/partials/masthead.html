@@ -1,0 +1,11 @@
+{{ $hero := .Site.Params.hero_image }}
+<header class="masthead{{ if $hero }} has-image{{ end }}"{{ if $hero }} style="background-image: url('{{ printf "img/%s" $hero | relURL }}')"{{ end }}>
+  <nav class="masthead-inner">
+    <div class="masthead-spacer" aria-hidden="true"></div>
+    <div class="masthead-nav">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} class="active"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </div>
+  </nav>
+</header>
